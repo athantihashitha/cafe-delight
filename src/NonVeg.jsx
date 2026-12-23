@@ -13,7 +13,7 @@ function Nonveg() {
   const cartItems = useSelector((state) => state.cart.items);
 
   const [message, setMessage] = useState("");
-
+//NonVeg items
   const nonVegItems = [
     {
       id: 101,
@@ -64,7 +64,7 @@ function Nonveg() {
       description: "Steamed chicken momos served with spicy chutney."
     }
   ];
-
+// adding the item to cart and removing it
   const handleAdd = (item) => {
     dispatch(addToCart(item));
   };
@@ -72,7 +72,7 @@ function Nonveg() {
   const handleRemove = (item) => {
     dispatch(removeFromCart(item));
   };
-
+// toast container pop up message
   return (
     <div className="nonveg-page">
       <ToastContainer position="top-right" autoClose={2000} />

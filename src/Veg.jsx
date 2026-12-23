@@ -12,7 +12,7 @@ function Veg() {
   const cartItems = useSelector((state) => state.cart.items);
 
   const [message, setMessage] = useState("");
-
+/* Veg items */ 
   const vegItems = [
     {
       id: 1,
@@ -57,16 +57,17 @@ function Veg() {
       description: "Aromatic vegetable biryani with traditional spices."
     }
   ];
-
+/* adding item to the cart*/
   const handleAdd = (item) => {
     dispatch(addToCart(item));
   };
-
+/* removing item from the cart */
   const handleRemove = (item) => {
     dispatch(removeFromCart(item));
   };
 
   return (
+    /* pop up message toast container */
     <div className="veg-page">
       <ToastContainer position="top-right" autoClose={2000} />
       <h1>Vegetarian Menu</h1>
