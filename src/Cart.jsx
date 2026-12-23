@@ -6,6 +6,9 @@ import "react-toastify/dist/ReactToastify.css";
 import { ToastContainer, toast } from "react-toastify";
 import QRCode from "react-qr-code";
 import emailjs from "@emailjs/browser";
+import Swal from "sweetalert2";
+import confetti from "canvas-confetti";
+
 
 function Cart() {
   const dispatch = useDispatch();
@@ -50,19 +53,49 @@ const templateParams = {
   };
 
   
- let handleCheckout = () => {
-    emailjs
-      .send(
-        "service_5bgaqeb",
-        "template_224c1qk",
-        templateParams,
-        "USqWAuKTx0Nbrwq2T",
-      )
-      .then(() => {alert("✅ Email sent successfully");})
-     .catch((error) => {alert("❌ Email sending failed:", error);});
-  };
+let handleCheckout = () => {
+  emailjs
+    .send(
+      "service_5bgaqeb",
+      "template_224c1qk",
+      templateParams,
+      "USqWAuKTx0Nbrwq2T"
+    )
+    .then((response) => {
+      console.log("Email sent successfully:", response);
 
+      // Confetti effect
+      confetti({
+        particleCount: 150,
+        spread: 100,
+        origin: { y: 0.6 },
+      });
 
+      // SweetAlert
+      Swal.fire({
+        icon: "success",
+        title: "🎉 Order Placed!",
+        text: "Your order has been placed successfully!",
+        showConfirmButton: true,
+        timer: 5000,
+  timerProgressBar: true,
+        confirmButtonText: "Track Order",
+        confirmButtonColor: "#2563eb",
+        showCancelButton: true,
+        cancelButtonText: "Close",
+        cancelButtonColor: "#ef4444",
+      });
+    })
+    .catch((error) => {
+      console.error("Email sending failed:", error);
+
+      Swal.fire({
+        icon: "error",
+        title: "Email Failed!",
+        text: "Unable to send order confirmation email.",
+      });
+    });
+};
   
 
   return (
@@ -173,9 +206,6 @@ const templateParams = {
       </div>
 
       <button onClick={handleCheckout}>✅ Checkout & Send Email</button>
-
-
-            
 
           </div>
 
